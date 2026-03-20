@@ -1,7 +1,16 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text
 from pydantic import BaseModel
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DB_URL = os.getenv("DB_URL")
+
+if not DB_URL:
+    raise ValueError("Hata: environment içeriği okunamadı")
 
 app = FastAPI()
 
@@ -12,8 +21,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
-
-DB_URL = "postgresql://postgres.jqjrugknbwjxzajclxsf:qpLdZTSiU2?yzPi@aws-1-ap-south-1.pooler.supabase.com:6543/postgres"
 
 engine = create_engine(DB_URL)
 
